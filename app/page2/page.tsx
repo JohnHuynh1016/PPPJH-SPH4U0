@@ -1,198 +1,380 @@
-import Image from "next/image";
+import type { ReactNode } from 'react';
 import FloatingNav from '@/components/FloatingNav';
 
-export default function page2() {
+const stages = [
+  {
+    number: '01',
+    title: 'Secondary research',
+    detail: 'Nov 20',
+    href: '#2',
+  },
+  {
+    number: '02',
+    title: 'Primary research',
+    detail: 'Jan 04',
+    href: '#3',
+  },
+  {
+    number: '03',
+    title: 'Prototyping',
+    detail: '###',
+    href: '#4',
+  },
+];
+
+const aerodynamicTopics = [
+  'Mach number',
+  'Reynolds number',
+  "Bernoulli's principle",
+  'Lift, drag & weight',
+  'Aerodynamic coefficients',
+  'Tunnel types & scaling laws',
+];
+
+function SectionHeader({
+  index,
+  eyebrow,
+  title,
+  description,
+}: {
+  index: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+}) {
   return (
-    // "scroll-smooth" enables the smooth gliding motion when anchor links are clicked
-    <main className="scroll-smooth bg-gray-50 min-h-screen relative text-gray-900">
-      
-      {/* Floating Oval Navigation */}
+    <div className="grid gap-5 border-b border-gray-300 pb-7 md:grid-cols-[7rem_minmax(0,1fr)_minmax(16rem,0.8fr)] md:items-end md:gap-8">
+      <span className="font-mono text-4xl font-medium leading-none tracking-tight text-green-800/70">
+        {index}
+      </span>
+      <div>
+        <p className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-blue-800">
+          {eyebrow}
+        </p>
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-950 sm:text-3xl">
+          {title}
+        </h2>
+      </div>
+      <p className="max-w-xl text-sm leading-6 text-gray-600 md:justify-self-end">
+        {description}
+      </p>
+    </div>
+  );
+}
+
+function NoteField({
+  label,
+  children,
+  tone = 'green',
+}: {
+  label: string;
+  children: ReactNode;
+  tone?: 'green' | 'blue' | 'gray';
+}) {
+  const rule =
+    tone === 'blue'
+      ? 'border-blue-700'
+      : tone === 'gray'
+        ? 'border-gray-500'
+        : 'border-green-700';
+
+  return (
+    <div className={`border-l-2 ${rule} pl-5`}>
+      <p className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-gray-500">
+        {label}
+      </p>
+      <div className="text-sm leading-6 text-gray-600">{children}</div>
+    </div>
+  );
+}
+
+function EntryRow({
+  number,
+  title,
+  children,
+}: {
+  number: string;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="grid gap-3 border-t border-gray-200 py-5 sm:grid-cols-[3rem_12rem_minmax(0,1fr)] sm:gap-5">
+      <span className="font-mono text-xs text-green-800">{number}</span>
+      <h3 className="text-sm font-semibold text-gray-900">{title}</h3>
+      <div className="text-sm leading-6 text-gray-600">{children}</div>
+    </div>
+  );
+}
+
+export default function ResearchPage() {
+  return (
+    <main className="relative min-h-screen scroll-smooth overflow-hidden bg-[#fafbf9] text-gray-900">
       <FloatingNav />
 
-      {/* Section 1: Overview */}
-      <section 
-        id="overview" 
-        className="min-h-screen flex flex-col justify-center items-center px-6 pt-24 text-center bg-gradient-to-b from-blue-50 to-white relative"
-      >
-        <div className="max-w-2xl flex flex-col items-center">
-          <h1 className="text-5xl font-extrabold mb-4 tracking-tight">Project Overview</h1>
-          <p className="text-lg text-gray-600 mb-8">
-            Welcome to our project main page. This section introduces what we are building, who it is for, and the core problem it solves.
-          </p>
-        </div>
+      {/* Fine grid texture carries the homepage's clean technical feel. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-10 opacity-[0.12]"
+        style={{
+          backgroundImage:
+            'linear-gradient(rgba(31,71,49,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(31,71,49,0.12) 1px, transparent 1px)',
+          backgroundSize: '48px 48px',
+        }}
+      />
 
-        {/* 🎯 Bouncing Scroll Arrow Indicator */}
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1">
-          <svg 
-            className="w-6 h-6 text-gray-400 animate-bounce" 
-            style={{ animationDuration: '2s' }} /* Slows down the default bounce to make it smooth */
-            fill="none" 
-            stroke="currentColor" 
-            strokeWidth="2.5" 
-            viewBox="0 0 24 24"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
-          </svg>
+      {/* Overview */}
+      <section
+        id="1"
+        className="relative scroll-mt-28 border-b border-green-900/10 bg-gradient-to-br from-green-50 via-blue-50/70 to-white px-6 pb-20 pt-36 sm:pb-24 sm:pt-40"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[9%] top-36 hidden h-44 w-44 border border-green-900/15 lg:block"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[12%] top-40 hidden h-36 w-36 border border-blue-900/15 lg:block"
+        />
+
+        <div className="relative mx-auto max-w-6xl">
+          <div className="grid gap-10 lg:grid-cols-[1.3fr_0.7fr] lg:items-end lg:gap-16">
+            <div className="max-w-3xl">
+              <h1 className="text-4xl font-semibold leading-[1.08] tracking-tight text-gray-950 sm:text-[2.75rem] lg:text-5xl">
+                Research <span className="text-green-800">summary</span>
+              </h1>
+              <p className="mt-6 max-w-2xl text-base leading-7 text-gray-600 sm:text-lg">
+              </p>
+            </div>
+
+            <div className="relative border-l border-green-900/25 pl-5 lg:mb-1">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-gray-500">
+                Choosen Driving Question
+              </p>
+              <p className="mt-3 text-sm leading-6 text-gray-700">
+                How does the shape of an object affect the airflow patterns and wake visualized using ultrasonic mist in a small wind tunnel at a constant fan speed?
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-14 grid border-y border-gray-300 md:grid-cols-3">
+            {stages.map((stage, index) => (
+              <a
+                key={stage.number}
+                href={stage.href}
+                className={`group flex min-h-28 items-start gap-5 py-6 transition-colors duration-300 hover:bg-white/60 md:px-5 ${
+                  index > 0 ? 'border-t border-gray-300 md:border-l md:border-t-0' : ''
+                }`}
+              >
+                <span className="font-mono text-sm text-green-800">{stage.number}</span>
+                <span className="min-w-0">
+                  <span className="block text-base font-semibold text-gray-950 group-hover:text-green-900">
+                    {stage.title}
+                  </span>
+                  <span className="mt-1 block text-xs leading-5 text-gray-500">
+                    {stage.detail}
+                  </span>
+                </span>
+                <span className="ml-auto text-sm text-green-800 opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Section 2: Features */}
-      <section 
-        id="features"
-        className="min-h-screen flex flex-col justify-center items-center px-6 pt-28 text-center bg-white"
-      >
-        <h2 className="text-4xl font-bold mb-4">Post #1: Passions</h2>
-        <p className="text-lg text-gray-600 max-w-2xl mb-8">
-          As a person I am, I’m always curious to explore new things and invent different solutions to other people's problems. Something about the nature of leadership, to empower others and multiply yourself has always been the fuel keeping me striving. I like to try to influence others no matter what position I’m in and I feel like that’s my innate passion.
-        </p>
-        {/*<div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl w-full">
-          <div className="p-6 bg-gray-50 rounded-xl border border-gray-100">⚡ Fast Performance</div>
-          <div className="p-6 bg-gray-50 rounded-xl border border-gray-100">🎨 Modern UI</div>
-          <div className="p-6 bg-gray-50 rounded-xl border border-gray-100">🔒 Highly Secure</div>
-        </div>*/}
-        {/**TEMPD */}
-        <div className="max-w-6xl mx-auto px-6 py-20">
-        {/* Header Context */}
-        <div className="text-left mb-16 max-w-xl">
-          <span className="text-blue-600 font-bold text-xs uppercase tracking-widest">Visual Portfolio</span>
-          <h3 className="text-4xl font-black text-gray-900 mt-2">My Passions</h3>
-        </div>
-
-        {/* 🧩 Unique Asymmetric 3-Column Container */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
-          
-          {/* Column 1: Tall / Portrait Focus */}
-          <div className="group space-y-4 md:translate-y-4 transition-transform duration-500 hover:-translate-y-1">
-            <div className="bg-gray-100 border border-gray-200 aspect-[3/4] rounded-3xl flex items-center justify-center text-gray-400 overflow-hidden shadow-sm relative group-hover:shadow-md transition-shadow">
-              {/* Replace with your <Image /> */}
-              <span className="text-xs uppercase font-medium tracking-wider">[ 3:4 Tall Image ]</span>
-            </div>
-            <div className="px-2">
-              <h4 className="font-bold text-lg text-gray-900">Taekwondo</h4>
-              <p className="text-sm text-gray-500 mt-1">Learning martial arts is more of a physical passion for me. I first started learning martial arts during the pandemic, where everything feels isolated, and nothing was available for me at the time. I never liked the idea of fighting other people, but ever since enrolling in Black Belts World Taekwondo, I learnt that doing martial arts brings more than glory and violence. It meant knowing how to protect your loved ones and flexibility over my health
-</p>
-            </div>
+      {/* Project parameters */}
+      <section className="border-b border-gray-200 bg-white px-6 py-20 sm:py-24">
+        <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
+          <div>
+            <h2 className="mt-3 max-w-sm text-2xl font-semibold leading-tight tracking-tight text-gray-950 sm:text-3xl">
+              Partner's PPP site
+            </h2>
           </div>
-
-          {/* Column 2: Classic Square / Lifted Center */}
-          <div className="group space-y-4 md:-translate-y-6 transition-transform duration-500 hover:-translate-y-10">
-            <div className="bg-gray-900 aspect-square rounded-3xl flex items-center justify-center text-gray-500 overflow-hidden shadow-lg relative">
-              {/* Dark contrasting background placeholder */}
-              <span className="text-xs uppercase font-medium tracking-wider text-gray-400">[ 1:1 Square Image ]</span>
-            </div>
-            <div className="px-2">
-              <h4 className="font-bold text-lg text-gray-900">Music</h4>
-              <p className="text-sm text-gray-500 mt-1">The passion for music, more specifically, to play the flute, was something that I’ve picked up throughout my high school journey. When it comes to music, I entered grade 8 here at The Woodlands Secondary School with barely any musical experience compared to where I am today. I was so far as not knowing anything about orchestras and instruments, only picking my flute because it was the only instrument that rang a bell to me. Music awakened the harsh reality of what it takes to become a musician to me, but it also showed me that mastery beats perfection in every way. Music had me surrounded by amazing musicians with likeminded interests and presented me with memories that I will never forget.
-</p>
-            </div>
-          </div>
-
-          {/* Column 3: Wide / Landscape Focus */}
-          <div className="group space-y-4 md:translate-y-12 transition-transform duration-500 hover:translate-y-8">
-            <div className="bg-gray-100 border border-gray-200 aspect-[4/3] rounded-3xl flex items-center justify-center text-gray-400 overflow-hidden shadow-sm relative group-hover:shadow-md transition-shadow">
-              {/* Replace with your <Image /> */}
-              <span className="text-xs uppercase font-medium tracking-wider">[ 4:3 Wide Image ]</span>
-            </div>
-            <div className="px-2">
-              <h4 className="font-bold text-lg text-gray-900">Computation</h4>
-              <p className="text-sm text-gray-500 mt-1">The idea of computation has been my interest since I started getting into STEM. Unlike other subjects, the field of computer science explores possibilities and algorithms, but ultimately, it is to manifest things simplified and accessible for humans. Like Donald Knuth said, “Programming is the art of telling another human being what one wants the computer to do.” As a child, people always told me that I have a habit of breaking things down before using it. I usually play Minecraft, Roblox, and consume Youtube contents like no others. But I often admire how they were able to make something so unique, and made it my passion to try to make things like they do. It is when I stepped into the computing world that I was able to meet amazing people and give me unique memories. I recently made a car simulation project that uses a gyrosensor and an accelerator to fabricate the experience of driving as real as possible without costing too much money and it has taught me so much along the way that I don’t think I would know them all without trying out.
-</p>
-            </div>
+          <div className="grid gap-10 sm:grid-cols-2 sm:gap-12">
+            <NoteField label="Daniel Nguyen" tone="blue">
+              <a
+                href="https://sites.google.com/view/danielnguyenphysics/home"
+                target="_blank"
+                rel="noreferrer"
+              >
+                WEBSITE redirect
+              </a>
+            </NoteField>
           </div>
         </div>
-      </div>
       </section>
 
-      {/* Section 3: Tech Stack */}
-      <section 
-        id="tech" 
-        className="min-h-screen flex flex-col justify-center items-center px-6 pt-28 text-center bg-gray-50"
-      >
-        <h2 className="text-4xl font-bold mb-4">Post #2: Research</h2>
-        <p className="text-lg text-gray-600 max-w-2xl">
-          Built using modern, reliable technologies like Next.js, React, Tailwind CSS, and TypeScript for absolute stability.
-        </p>
-        <div className="max-w-6xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-2 gap-12 items-center text-left">
-        {/* TEMPA */}
-        {/* Text Side */}
-        <div>
-          <span className="text-blue-600 font-bold text-xs uppercase tracking-wider">Seamless Integration</span>
-          <h3 className="text-3xl font-extrabold text-gray-900 mt-2 mb-4">Built to adapt to your current workflow</h3>
-          <p className="text-gray-600 leading-relaxed mb-6">
-            Our layout system reads directly from your architecture parameters, eliminating manual pipeline configurations. Simply drop in your structural hooks and watch the data synchronize immediately.
-          </p>
-          <ul className="space-y-3 font-medium text-gray-700">
-            <li className="flex items-center gap-2">🟢 Zero configuration required</li>
-            <li className="flex items-center gap-2">🟢 Hot-reloading module changes</li>
-          </ul>
-        </div>
-        
-        {/* Image Side */}
-        <div className="bg-gray-100 border border-gray-200 aspect-video rounded-2xl flex items-center justify-center text-gray-400 shadow-inner relative overflow-hidden">
-          {/* Replace this div/text with your actual <Image src="..." /> component */}
-          <span>[ Feature Preview / Graphic Asset ]</span>
-        </div>
-      </div>
+      {/* Secondary research */}
+      <section id="2" className="scroll-mt-28 bg-[#fafbf9] px-6 py-24 sm:py-28">
+        <div className="mx-auto max-w-6xl">
+          <SectionHeader
+            index="01"
+            eyebrow="Investigation"
+            title="Secondary research"
+            description=""
+          />
 
-      {/*TEMPB*/}
-      <div className="max-w-6xl mx-auto px-6 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          
-          {/* Card 1 */}
-          <div className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow text-left">
-            <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-lg mb-4">🚀</div>
-            <h4 className="text-xl font-bold mb-2">Fast Setup</h4>
-            <p className="text-gray-500 text-sm leading-relaxed"> Initialize code parameters locally within seconds with zero environmental lockouts or container installations.</p>
+          <div className="pt-12">
+            {/* Top Header Block */}
+            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+              {/* Left: Title & Intro (takes 7 of 12 columns) */}
+              <div className="lg:col-span-7">
+                <h3 className="mt-3 text-2xl font-semibold leading-snug text-gray-950">
+                  Aerodynamic Principles for Wind-Tunnel Testing
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-gray-600">
+                  This secondary research examines the fundamental aerodynamic principles needed to understand and conduct wind-tunnel testing.
+                </p>
+              </div>
+
+              {/* Right: Image Frame (takes 5 of 12 columns) */}
+              <div className="lg:col-span-5">
+                <figure className="overflow-hidden rounded-lg border border-gray-200 bg-white p-2 shadow-sm">
+                  <img
+                    src="/visfig1.png"
+                    alt="Visualization Diagram"
+                    className="h-56 w-full rounded object-cover"
+                  />
+                  <figcaption className="mt-2 px-1 font-mono text-[11px] text-gray-500">
+                    FIG 01. Airflow behavior demonstrated through Boundary Layer Theory
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            {/* Clean 3x2 Grid Underneath */}
+            <div className="mt-12 grid grid-cols-1 gap-x-12 gap-y-10 border-t border-gray-200 pt-10 md:grid-cols-2 lg:grid-cols-3">
+              
+              {/* Card 1 */}
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-xs font-bold text-green-800">01</span>
+                  <h4 className="text-sm font-semibold text-gray-950">Compressibility &amp; Speed of Sound</h4>
+                </div>
+                <p className="text-sm leading-relaxed text-gray-600">
+                  Compressibility is how much a fluid’s density and volume change under pressure. At low speeds, air is usually treated as incompressible because its density change is too small to matter; however, as speed approaches the speed of sound, air becomes compressed and pressure changes become important. Mach number compares an object’s speed to the speed of sound, and at Mach 1, shock waves can form, causing sudden changes in pressure, temperature, and density.
+                </p>
+              </div>
+
+              {/* Card 2 */}
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-xs font-bold text-green-800">02</span>
+                  <h4 className="text-sm font-semibold text-gray-950">Types of Flow</h4>
+                </div>
+                <p className="text-sm leading-relaxed text-gray-600">
+                  Fluid can move in different ways, including laminar, turbulent, isentropic, Couette, and Poiseuille flow. Laminar flow is smooth and orderly, while turbulent flow is chaotic and contains swirling eddies; isentropic flow is an idealized flow with no entropy change, while Couette and Poiseuille flow describe flow between moving surfaces and through pipes.
+                </p>
+              </div>
+
+              {/* Card 3 */}
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-xs font-bold text-green-800">03</span>
+                  <h4 className="text-sm font-semibold text-gray-950">Viscosity &amp; Reynold's Number, Global</h4>
+                </div>
+                <p className="text-sm leading-relaxed text-gray-600">
+                  Viscosity is a fluid’s resistance to flowing, often described as its “thickness” or internal friction. It creates shear stress as fluid layers move at different speeds. Reynolds number compares inertial forces to viscous forces and helps predict whether flow will be laminar or turbulent, as well as how the boundary layer behaves.
+                </p>
+              </div>
+
+              {/* Card 4 */}
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-xs font-bold text-green-800">04</span>
+                  <h4 className="text-sm font-semibold text-gray-950">Boundary Layer Theory</h4>
+                </div>
+                <p className="text-sm leading-relaxed text-gray-600">
+                  The boundary layer is the thin region of air immediately next to a surface, where friction and viscosity have a strong influence on the flow. In a laminar boundary layer, air moves in orderly layers, producing less skin friction; a turbulent boundary layer mixes the air and resists flow separation more effectively, but produces more drag.
+                </p>
+              </div>
+
+              {/* Card 5 */}
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-xs font-bold text-green-800">05</span>
+                  <h4 className="text-sm font-semibold text-gray-950">Flow measurement &amp; Bernoulli's Principle</h4>
+                </div>
+                <p className="text-sm leading-relaxed text-gray-600">
+                  Bernoulli’s principle states that, along a streamline, faster-moving fluid has lower static pressure, assuming steady, incompressible, and low-friction flow. A Pitot-static tube uses the difference between total and static pressure to calculate airspeed, making it useful for measuring the actual airflow around a model in a wind tunnel.
+                </p>
+              </div>
+
+              {/* Card 6 */}
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-xs font-bold text-green-800">06</span>
+                  <h4 className="text-sm font-semibold text-gray-950">Types of Forces</h4>
+                </div>
+                <p className="text-sm leading-relaxed text-gray-600">
+                  Drag is the force that opposes an object’s motion through the air, while lift is the force acting perpendicular to the airflow. These forces come from pressure differences and friction along an object’s surface. Reynolds number is important because it compares inertial and viscous forces, helping determine how the air behaves around the model.
+                </p>
+              </div>
+
+            </div>
           </div>
 
-          {/* Card 2 */}
-          <div className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow text-left">
-            <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold text-lg mb-4">🔒</div>
-            <h4 className="text-xl font-bold mb-2">Secure Isolation</h4>
-            <p className="text-gray-500 text-sm leading-relaxed">Rest easy knowing system modules process securely inside isolated memory boundaries natively without data leaks.</p>
-          </div>
 
-          {/* Card 3 */}
-          <div className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow text-left">
-            <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-lg mb-4">📈</div>
-            <h4 className="text-xl font-bold mb-2">Infinite Scaling</h4>
-            <p className="text-gray-500 text-sm leading-relaxed">Built right on global edge caches to handle arbitrary volume spikes seamlessly across every major global sector region.</p>
+          <div className="mt-16 border-t-2 border-gray-900 pt-6">
+            <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h3 className="mt-2 text-lg font-semibold text-gray-950">REFERENCES</h3>
+              </div>
+            </div>
+            <div className="grid border-y border-gray-300 md:grid-cols-3">
+              {[
+                {
+                  label: 'Source 01',
+                  citation: 'NASA Glenn Research Center. (n.d.). Reynolds Number. Beginner’s Guide to Aeronautics. ',
+                  url: 'https://www.grc.nasa.gov/www/k-12/airplane/reynolds.html',
+                },
+                {
+                  label: 'Source 02',
+                  citation: 'Anderson, J. D. (n.d.). Fundamentals of Aerodynamics. Rex Research Aero Engineering Library. ',
+                  url: 'https://www.rexresearch1.com/AeroEngineeringLibrary/FundamentalsAerodynamics.pdf',
+                },
+                {
+                  label: 'Source 03',
+                  citation: 'Hall, N. (Ed.). (2024, April 26). Role of the Mach Number. NASA Glenn Research Center. ',
+                  url: 'https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/role-of-the-mach-number/',
+                },
+              ].map((source, index) => (
+                <div
+                  key={source.label}
+                  className={`min-w-0 py-6 md:px-5 ${
+                    index > 0 ? 'border-t border-gray-300 md:border-l md:border-t-0' : ''
+                  } ${index === 3 ? 'md:border-l-0 md:border-t' : ''} ${
+                    index > 3 ? 'md:border-t' : ''
+                  }`}
+                >
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.15em] text-green-800">
+                    {source.label}
+                  </p>
+                  <div className="mt-4 space-y-4">
+                    <NoteField label="Citation" tone="blue">
+                      <span className="block break-words">
+                        {source.citation}
+                        {source.url && (
+                          <a
+                            href={source.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="break-all text-blue-700 underline hover:text-blue-900"
+                          >
+                            {source.url}
+                          </a>
+                        )}
+                      </span>
+                    </NoteField>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
-
-      {/*TEMPC*/}
-      <div className="max-w-6xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-2 gap-12 items-center text-left">
-      {/* Image Side */}
-      <div className="bg-gray-100 border border-gray-200 aspect-video rounded-2xl flex items-center justify-center text-gray-400 shadow-inner order-2 md:order-1">
-        <span>[ Performance Graph / Analytics Illustration ]</span>
-      </div>
-
-      {/* Text Side */}
-      <div className="order-1 md:order-2">
-        <span className="text-emerald-600 font-bold text-xs uppercase tracking-wider">Lightning Performance</span>
-        <h3 className="text-3xl font-extrabold text-gray-900 mt-2 mb-4">Optimized Core Rendering</h3>
-        <p className="text-gray-600 leading-relaxed">
-          By offloading presentation layout layers down to server-side static frameworks, your visitors fetch zero bloated client-side JavaScript packages. Experience pure speed on any cellular connection interface instantly.
-        </p>
-      </div>
-    </div>
-
-
-
       </section>
 
-      {/* Section 4: Contact */}
-      <section 
-        id="contact" 
-        className="min-h-screen flex flex-col justify-center items-center px-6 text-center bg-white"
-      >
-        <h2 className="text-4xl font-bold mb-4">Post #3: Topic Selection</h2>
-        <p className="text-lg text-gray-600 max-w-2xl">
-          Have questions about the project? Reach out to our team or check our open-source repositories.
-        </p>
-      </section>
-      <section id="x" className="min-h-screen flex flex-col justify-center items-center px-6 text-center bg-white">Hi</section>
 
     </main>
   );

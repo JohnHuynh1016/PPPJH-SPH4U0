@@ -30,14 +30,14 @@ const mySchedule: Task[] = [
     name: "Mach, Reynold's number, and Bernoulli's principle",
     start: '2026-11-06',
     end: '2026-11-10',
-    progress: 15,
+    progress: 100,
   },
   {
     id: 'task-4',
     name: "Exploring Lift, Drag, and Weight Equations and Coefficients",
     start: '2026-11-06',
     end: '2026-11-10',
-    progress: 6,
+    progress: 85,
     dependencies: 'task-3'
   },
   {
@@ -45,7 +45,7 @@ const mySchedule: Task[] = [
     name: 'Principles and Applications of Aerodynamic Simulation',
     start: '2026-11-10',
     end: '2026-11-14',
-    progress: 7,
+    progress: 67,
     dependencies: 'task-4'
   },
   {
@@ -385,16 +385,6 @@ export default function HomePage() {
           <GanttChart tasks={mySchedule} />
         </div>
       </section>
-      <section 
-        id="5" 
-        className="min-h-screen flex flex-col justify-center items-center px-6 text-center bg-white"
-      >
-        <h2 className="text-4xl font-bold mb-4">Post #4: Topic Selection</h2>
-        <p className="text-lg text-gray-600 max-w-2xl">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-        </p>
-      </section>
-
     </main>
   );
 }
