@@ -1,83 +1,79 @@
-import type { ReactNode } from 'react';
-import FloatingNav from '@/components/FloatingNav';
+'use client'
 
-type JournalEntry = {
-  number: string;
-  category: string;
-  title: string;
-  date: string;
-  prompt: string;
-  reflectionPrompt: string;
-  takeawayPrompt: string;
-  visualLabel: string;
-};
+import Image from "next/image";
+import Link from 'next/link';
+import { useSound } from '@/hooks/useSound';
 
-// Replace the prompts below with your actual conference notes.
-// Keeping the entries in this array makes the page easy to expand later.
-const journalEntries: JournalEntry[] = [
-  {
-    number: '01',
-    category: 'SESSION NOTES',
-    title: 'The idea that started the conversation',
-    date: 'ADD DATE · ADD SESSION',
-    prompt:
-      'Capture the central idea of this session. What was discussed, demonstrated, or debated? Focus on the details that made this session worth remembering.',
-    reflectionPrompt:
-      'What caught your attention? Was there an argument, example, or perspective that challenged what you expected?',
-    takeawayPrompt:
-      'What is one idea from this session that you want to remember or explore further?',
-    visualLabel: 'Add a photograph, slide, sketch, or detail from this session.',
-  },
-  {
-    number: '02',
-    category: 'A THOUGHT TO KEEP',
-    title: 'A question I kept coming back to',
-    date: 'ADD DATE · ADD SESSION',
-    prompt:
-      'Write down the question, discussion, or moment that stayed with you after the session ended. Give the reader enough context to understand why it mattered.',
-    reflectionPrompt:
-      'What made this question difficult, interesting, or unexpected? Has your thinking changed since then?',
-    takeawayPrompt:
-      'What would you like to investigate, ask, or do differently because of this conversation?',
-    visualLabel: 'Add a related photo, quote, notebook page, or conference material.',
-  },
-  {
-    number: '03',
-    category: 'LOOKING AHEAD',
-    title: 'Taking the experience beyond the room',
-    date: 'ADD DATE · ADD SESSION',
-    prompt:
-      'Connect the conference experience to something outside the event: a project, a personal goal, a course, or an idea you would like to put into practice.',
-    reflectionPrompt:
-      'What did the experience reveal about your interests, assumptions, or next steps?',
-    takeawayPrompt:
-      'Name one practical action you can take after the conference.',
-    visualLabel: 'Add a photo or visual that represents the idea you are taking forward.',
-  },
-];
+export default function page2() {
+  const { playHover, playClick } = useSound();
 
-function NoteField({
-  label,
-  children,
-}: {
-  label: string;
-  children: ReactNode;
-}) {
   return (
-    <div className="border-t border-[#dfe8df] pt-4">
-      <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#477652]">
-        {label}
-      </p>
-      <p className="mt-2 text-sm leading-7 text-[#536057]">{children}</p>
-    </div>
-  );
-}
+    // "scroll-smooth" enables the smooth gliding motion when anchor links are clicked
+    <main className="scroll-smooth bg-gray-50 min-h-screen relative text-gray-900">
+      
+      {/* Floating Oval Navigation */}
+      <header className="sticky top-0 bg-gray-900 text-white z-40 shadow-md">
+        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+          <div className="text-lg tracking-tight">Conference Journal</div>
+          <nav className="flex items-center gap-6">
+            <Link 
+              href="/" 
+              className="text-sm font-medium text-gray-300 hover:text-white transition-colors"
+              onClick={playClick}
+              onMouseEnter={playHover}
+            >
+              ← Back to Home
+            </Link>
+            
+          </nav>
+        </div>
+      </header>
 
-export default function ConferenceJournalPage() {
-  return (
-    <main className="relative isolate min-h-screen overflow-hidden bg-[#fafbf8] text-[#17231b] selection:bg-green-200 selection:text-green-950">
-      <FloatingNav />
-      <h1>Hello World</h1>
+      {/* Section 1: Overview */}
+      <section 
+        id="overview" 
+        className="bg-gradient-to-b from-orange-50 to-white relative py-12 px-4 sm:px-8"
+      >
+        {/* Wide Bamboo-Mat Background Container */}
+        <div className="max-w-7xl mx-auto min-h-[80vh] bg-[#e6d5a9]/70 border border-[#d4be85] rounded-3xl px-8 py-20 md:px-16 md:py-28 shadow-sm flex flex-col justify-center">
+          
+          {/* Hero Header (Centered + Divider Line & Spacing) */}
+          <div className="max-w-3xl mx-auto w-full text-center pb-14 mb-14 border-b border-[#cbb47a]">
+            <h1 className="text-4xl font-bold text-stone-900 mb-6">
+              Conference Journal
+            </h1>
+          </div>
+
+          {/* TEMPC Journal Entry */}
+          <div className="max-w-3xl mx-auto w-full text-left mb-12">
+            <h3 className="text-lg font-bold text-stone-900 mb-3">
+              November 6, 2026: Plan of action
+            </h3>
+            <ul className="list-disc pl-5 space-y-2 text-stone-800 leading-relaxed text-base">
+              <li>
+                <span className="font-semibold text-stone-900">Conference:</span> “Where are we at in your plan?”
+              </li>
+              <li>
+                After discussion with Mr. Wyman-McCarthy, me and Daniel explained that our plan of action is complete and we are now conducting secondary research on aerodynamics. Mr. Wyman-McCarthy advised to keep track of our sources for an APA works-cited list and to include a condensed summary of their main research takeaways in Post #4.
+              </li>
+            </ul>
+          </div>
+          <div className="max-w-3xl mx-auto w-full text-left mb-12">
+            <h3 className="text-lg font-bold text-stone-900 mb-3">
+              November 20, 2026: Discussion about secondary research
+            </h3>
+            <ul className="list-disc pl-5 space-y-2 text-stone-800 leading-relaxed text-base">
+              <li>
+                <span className="font-semibold text-stone-900">Conference:</span> “Do you have a draft of Post 4 in the works?”
+              </li>
+              <li>
+                I explained that our 4th post should include general principles of air, including viscosity, airspeed, pressure, Bernoulli's principle, boundary layers, skin friction, and the transition from laminar to turbulent flows and eddies. Mr. Wyman-McCarthy said that the current research may contain more detail than needed for Post #4. He advised to focused around 6 key takeaways, using one or two sentences per idea.
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
     </main>
   );
 }

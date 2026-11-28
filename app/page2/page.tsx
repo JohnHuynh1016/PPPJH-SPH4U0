@@ -1,5 +1,8 @@
+'use client'
+
 import type { ReactNode } from 'react';
 import FloatingNav from '@/components/FloatingNav';
+import { useSound } from '@/hooks/useSound';
 
 const stages = [
   {
@@ -107,6 +110,8 @@ function EntryRow({
 }
 
 export default function ResearchPage() {
+  const { playHover, playClick } = useSound();
+
   return (
     <main className="relative min-h-screen scroll-smooth overflow-hidden bg-[#fafbf9] text-gray-900">
       <FloatingNav />
@@ -161,6 +166,8 @@ export default function ResearchPage() {
               <a
                 key={stage.number}
                 href={stage.href}
+                onClick={playClick}
+                onMouseEnter={playHover}
                 className={`group flex min-h-28 items-start gap-5 py-6 transition-colors duration-300 hover:bg-white/60 md:px-5 ${
                   index > 0 ? 'border-t border-gray-300 md:border-l md:border-t-0' : ''
                 }`}
@@ -197,6 +204,8 @@ export default function ResearchPage() {
                 href="https://sites.google.com/view/danielnguyenphysics/home"
                 target="_blank"
                 rel="noreferrer"
+                onClick={playClick}
+                className="break-all text-blue-700 underline hover:text-blue-900"
               >
                 WEBSITE redirect
               </a>
