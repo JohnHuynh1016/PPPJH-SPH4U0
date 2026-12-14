@@ -324,67 +324,152 @@ export default function ResearchPage() {
             </div>
           </div>
 
+        </div>
+      </section>
 
-          <div className="mt-16 border-t-2 border-gray-900 pt-6">
-            <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <h3 className="mt-2 text-lg font-semibold text-gray-950">REFERENCES</h3>
+      {/* Primary research */}
+      <section id="3" className="scroll-mt-28 border-y border-blue-100 bg-blue-50/45 px-6 py-24 sm:py-28">
+        <div className="mx-auto max-w-6xl">
+          <SectionHeader
+            index="02"
+            eyebrow="Experimental investigation"
+            title="Primary research"
+            description=""
+          />
+
+          <div className="grid gap-14 pt-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+            <div className="border-t-2 border-blue-800 pt-5">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-blue-800">
+                02.1 / Method
+              </p>
+              <h3 className="mt-3 text-xl font-semibold text-gray-950">
+                Experimental method &amp; controls
+              </h3>
+              <p className="mt-4 text-sm leading-7 text-gray-600">
+                Describe the wind tunnel investigation, system setup, and
+                procedure. Identify the independent variable, dependent
+                variable, and controlled conditions so trials can be compared.
+              </p>
+              <div className="mt-8 space-y-5">
+                <NoteField label="Materials & apparatus">
+                  List the equipment, sensors, materials, and measurement tools
+                  used in the investigation.
+                </NoteField>
+                <NoteField label="Variables & procedure" tone="blue">
+                  Document the test conditions, sequence of steps, and how
+                  measurements are recorded.
+                </NoteField>
               </div>
             </div>
-            <div className="grid border-y border-gray-300 md:grid-cols-3">
-              {[
-                {
-                  label: 'Source 01',
-                  citation: 'NASA Glenn Research Center. (n.d.). Reynolds Number. Beginner’s Guide to Aeronautics. ',
-                  url: 'https://www.grc.nasa.gov/www/k-12/airplane/reynolds.html',
-                },
-                {
-                  label: 'Source 02',
-                  citation: 'Anderson, J. D. (n.d.). Fundamentals of Aerodynamics. Rex Research Aero Engineering Library. ',
-                  url: 'https://www.rexresearch1.com/AeroEngineeringLibrary/FundamentalsAerodynamics.pdf',
-                },
-                {
-                  label: 'Source 03',
-                  citation: 'Hall, N. (Ed.). (2024, April 26). Role of the Mach Number. NASA Glenn Research Center. ',
-                  url: 'https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/role-of-the-mach-number/',
-                },
-              ].map((source, index) => (
-                <div
-                  key={source.label}
-                  className={`min-w-0 py-6 md:px-5 ${
-                    index > 0 ? 'border-t border-gray-300 md:border-l md:border-t-0' : ''
-                  } ${index === 3 ? 'md:border-l-0 md:border-t' : ''} ${
-                    index > 3 ? 'md:border-t' : ''
-                  }`}
-                >
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.15em] text-green-800">
-                    {source.label}
-                  </p>
-                  <div className="mt-4 space-y-4">
-                    <NoteField label="Citation" tone="blue">
-                      <span className="block break-words">
-                        {source.citation}
-                        {source.url && (
-                          <a
-                            href={source.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="break-all text-blue-700 underline hover:text-blue-900"
-                          >
-                            {source.url}
-                          </a>
-                        )}
-                      </span>
-                    </NoteField>
-                  </div>
-                </div>
-              ))}
+
+            <div>
+              <EntryRow number="02.2" title="Measurements">
+                Add airflow readings, observations, photographs, or other raw
+                records. Include units, instrument details, and trial counts.
+              </EntryRow>
+              <EntryRow number="02.3" title="Reliability & uncertainty">
+                Record repeated trials, measurement uncertainty, limitations,
+                and possible sources of error. Note how consistency was
+                maintained.
+              </EntryRow>
+              <EntryRow number="02.4" title="Data analysis">
+                Identify patterns, compare results with theoretical
+                expectations, and explain what the evidence does—and does not—
+                support.
+              </EntryRow>
+              <EntryRow number="02.5" title="Research interpretation">
+                Explain how the findings influence the tunnel configuration,
+                test procedure, or next prototype revision.
+              </EntryRow>
+            </div>
+          </div>
+
+          <div className="mt-16 grid gap-8 border-t-2 border-gray-900 pt-7 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+            <div>
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-blue-800">
+                Data record
+              </p>
+              <h3 className="mt-2 text-xl font-semibold text-gray-950">
+                Experimental results
+              </h3>
+              <p className="mt-3 text-sm leading-6 text-gray-600">
+                Present the measurements in a form that makes comparisons and
+                trends easy to identify.
+              </p>
+            </div>
+            <div className="grid gap-6 sm:grid-cols-[1.25fr_0.75fr]">
+              <div className="flex min-h-72 items-center justify-center border border-dashed border-gray-400 bg-white/75 p-8 text-center text-sm text-gray-500">
+                Insert graph, data table, or test photograph.
+              </div>
+              <NoteField label="Result of interest">
+                Caption the evidence and explain the result that most directly
+                addresses the research question. Highlight trends rather than
+                repeating the raw values.
+              </NoteField>
             </div>
           </div>
         </div>
       </section>
 
 
+      <section className="mx-auto max-w-6xl">
+        <div className="mt-16 border-t-2 border-gray-900 pt-6">
+          <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h3 className="mt-2 text-lg font-semibold text-gray-950">REFERENCES</h3>
+            </div>
+          </div>
+          <div className="grid border-y border-gray-300 md:grid-cols-3">
+            {[
+              {
+                label: 'Source 01',
+                citation: 'NASA Glenn Research Center. (n.d.). Reynolds Number. Beginner’s Guide to Aeronautics. ',
+                url: 'https://www.grc.nasa.gov/www/k-12/airplane/reynolds.html',
+              },
+              {
+                label: 'Source 02',
+                citation: 'Anderson, J. D. (n.d.). Fundamentals of Aerodynamics. Rex Research Aero Engineering Library. ',
+                url: 'https://www.rexresearch1.com/AeroEngineeringLibrary/FundamentalsAerodynamics.pdf',
+              },
+              {
+                label: 'Source 03',
+                citation: 'Hall, N. (Ed.). (2024, April 26). Role of the Mach Number. NASA Glenn Research Center. ',
+                url: 'https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/role-of-the-mach-number/',
+              },
+            ].map((source, index) => (
+              <div
+                key={source.label}
+                className={`min-w-0 py-6 md:px-5 ${
+                  index > 0 ? 'border-t border-gray-300 md:border-l md:border-t-0' : ''
+                } ${index === 3 ? 'md:border-l-0 md:border-t' : ''} ${
+                  index > 3 ? 'md:border-t' : ''
+                }`}
+              >
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.15em] text-green-800">
+                  {source.label}
+                </p>
+                <div className="mt-4 space-y-4">
+                  <NoteField label="Citation" tone="blue">
+                    <span className="block break-words">
+                      {source.citation}
+                      {source.url && (
+                        <a
+                          href={source.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="break-all text-blue-700 underline hover:text-blue-900"
+                        >
+                          {source.url}
+                        </a>
+                      )}
+                    </span>
+                  </NoteField>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

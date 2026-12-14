@@ -22,7 +22,7 @@ const mySchedule: Task[] = [
     name: 'Secondary Research',
     start: '2026-11-06',
     end: '2026-11-16',
-    progress: 0,
+    progress: 100,
     custom_class: 'bar-yellow'
   },
   {
@@ -37,7 +37,7 @@ const mySchedule: Task[] = [
     name: "Exploring Lift, Drag, and Weight Equations and Coefficients",
     start: '2026-11-06',
     end: '2026-11-10',
-    progress: 85,
+    progress: 100,
     dependencies: 'task-3'
   },
   {
@@ -45,7 +45,7 @@ const mySchedule: Task[] = [
     name: 'Principles and Applications of Aerodynamic Simulation',
     start: '2026-11-10',
     end: '2026-11-14',
-    progress: 67,
+    progress: 100,
     dependencies: 'task-4'
   },
   {
@@ -53,7 +53,7 @@ const mySchedule: Task[] = [
     name: 'Tunnel Types & Scaling Laws',
     start: '2026-11-10',
     end: '2026-11-16',
-    progress: 0,
+    progress: 100,
     dependencies: 'task-5'
   },
   {
@@ -61,7 +61,7 @@ const mySchedule: Task[] = [
     name: 'Primary Research',
     start: '2026-11-16',
     end: '2026-11-26',
-    progress: 0,
+    progress: 50,
     custom_class: 'bar-yellow'
   },
   {
@@ -69,7 +69,7 @@ const mySchedule: Task[] = [
     name: 'Miniturized Wind Tunnel System Design',
     start: '2026-11-18',
     end: '2026-11-22',
-    progress: 0,
+    progress: 100,
   },
   {
     id: 'task-9',
@@ -92,7 +92,7 @@ const mySchedule: Task[] = [
     name: 'Gathering Materials & Fog Testing',
     start: '2026-11-30',
     end: '2026-12-05',
-    progress: 0,
+    progress: 67,
     dependencies: 'task-10'
   },
   {
@@ -100,7 +100,7 @@ const mySchedule: Task[] = [
     name: 'Implementation & Review',
     start: '2026-12-05',
     end: '2026-12-12',
-    progress: 0,
+    progress: 67,
     dependencies: 'task-11'
   },
   {
